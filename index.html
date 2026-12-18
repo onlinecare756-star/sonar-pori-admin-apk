@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="bn">
+<head>
+    <meta name="google-site-verification" content="vmSEcs4dugKZPi19aNs0imk-DfZCyTM-oY3BSLjJaWE" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b1239">
+<title>সোনার পরী</title>
+<meta name="description" content="সোনার পরী, পাবনা সদর। শাড়ি, থ্রি-পিস, ওয়ান পিস, ওয়েস্টার্ন টপস, জুতা, ব্যাগ ও কসমেটিক্স।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+
+:root{--c1:#4b1239;--c2:#c9a24a;--bg:#fbf3f6;--ink:#2a1624;--card:#fff;--mut:#7a6070;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px);scroll-behavior:smooth}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c0f19;--ink:#f6e9f0;--card:#2a1824;--mut:#c4a8b8}}
+:root[data-theme=dark]{--bg:#1c0f19;--ink:#f6e9f0;--card:#2a1824;--mut:#c4a8b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Hind Siliguri',sans-serif}
+h1,h2,h3,p{margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--c1);color:#fff;padding:10px 18px 0}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand b{font:400 30px/1.3 'Tiro Bangla',serif;color:var(--c2)}
+.tg{font-size:14px;color:#ecdde6}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:4px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:15px}
+nav a:hover{background:var(--c2);color:#2a1624;border-color:var(--c2)}
+.hero{position:relative;height:min(78vh,560px);overflow:hidden;background:var(--c1)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .9s;display:flex;align-items:flex-end}
+.sl.on{opacity:1;z-index:1}
+.g0{background:linear-gradient(120deg,#4b1239,#a3366f)}.g1{background:linear-gradient(120deg,#7a4a0e,#d9a93f)}.g2{background:linear-gradient(120deg,#1d4a52,#4aa3a0)}.g3{background:linear-gradient(120deg,#5a1a2a,#d4607a)}
+.pic{position:relative;overflow:hidden;background:linear-gradient(160deg,#f4dbe6,#fbeec9);display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .ph{font-size:64px}
+.pic.full{position:absolute;inset:0;background:none}
+.up{cursor:pointer;outline:2px dashed var(--c2);outline-offset:-6px}
+.up::after{content:'ছবি বদলান';position:absolute;right:8px;bottom:8px;background:var(--c2);color:#2a1624;font-size:12px;padding:2px 10px;border-radius:99px}
+.cap{position:relative;z-index:2;color:#fff;padding:0 7vw 70px;max-width:760px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.cap h2{font:400 clamp(34px,7vw,68px)/1.25 'Tiro Bangla',serif}
+.cap p{font-size:19px;margin-top:6px}
+.sl:has(img)::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,5,15,.7),transparent 60%)}
+.ar{position:absolute;top:50%;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:26px;cursor:pointer;transform:translateY(-50%)}
+.ar.l{left:12px}.ar.r{right:12px}
+.dots{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0;cursor:pointer}.dot.on{background:var(--c2);width:28px;border-radius:6px}
+.cat{padding:44px 0 6px}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 18px 14px;max-width:1240px;margin:auto}
+.ch h2{font:400 clamp(26px,4vw,38px)/1.3 'Tiro Bangla',serif;color:var(--c1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ch h2{color:var(--c2)}}
+.sub{color:var(--mut);font-size:15px}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--c2);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.ctl .del{width:auto;border-radius:99px;padding:0 14px;font-size:13px;color:#c0233b;border-color:#c0233b}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;max-width:1240px;margin:auto;scrollbar-width:thin}
+.card{position:relative;flex:0 0 min(250px,68vw);scroll-snap-align:start;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,74,.35)}
+.card .pic{aspect-ratio:3/4}
+.cb{padding:10px 14px 14px}
+.cb h3{font-size:17px;font-weight:600;line-height:1.4}
+.pr{color:var(--c1);font-weight:600;margin-top:2px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pr{color:var(--c2)}}
+.ord{display:inline-block;margin-top:8px;padding:5px 16px;border-radius:99px;background:var(--c1);color:#fff;text-decoration:none;font-size:14px}
+.ord:hover{background:var(--c2);color:#2a1624}
+.x{position:absolute;top:8px;right:8px;z-index:6;border:0;border-radius:99px;background:#c0233b;color:#fff;min-width:30px;height:30px;padding:0 8px;cursor:pointer}
+.add{flex:0 0 200px;border:2px dashed var(--c2);background:none;color:var(--ink);border-radius:14px;cursor:pointer;font:inherit}
+.nt{background:#c0233b;color:#fff;display:flex;overflow:hidden;font-weight:600}
+.nt b{background:#7d0f22;padding:8px 14px;white-space:nowrap;z-index:1}
+.mq{overflow:hidden;flex:1;display:flex;align-items:center}
+.mt{display:inline-flex;gap:56px;white-space:nowrap;padding-left:100%;animation:mq 30s linear infinite}
+.nt:hover .mt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+.ned{padding:12px 18px;background:#fff3d6;color:#2a1624}
+.ned p{margin:6px 0;display:flex;gap:8px;align-items:center}
+.x2,.add2{border:0;border-radius:99px;background:#c0233b;color:#fff;padding:3px 12px;cursor:pointer;font:inherit}
+.add2{background:var(--c1);margin-top:6px}
+.bd{position:absolute;top:10px;left:10px;z-index:3;background:#c0233b;color:#fff;font-weight:600;font-size:14px;padding:2px 12px;border-radius:99px}
+@media(prefers-reduced-motion:reduce){.mt{animation:none;padding:6px 12px;flex-wrap:wrap;white-space:normal;gap:6px 24px}}
+.wel{background:linear-gradient(135deg,var(--c1),#8a2a63);color:#fff;padding:54px 18px 46px}
+.wi{max-width:1240px;margin:auto}
+.wi h2{font:400 clamp(36px,8vw,72px)/1.25 'Tiro Bangla',serif;color:var(--c2)}
+.ws{font-size:19px;max-width:640px;margin-top:8px;color:#f3e6ee}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:11px 22px;border-radius:99px;background:var(--c2);color:#2a1624;text-decoration:none;font-weight:600}
+.btn.o{background:none;color:#fff;border:1.5px solid var(--c2)}
+.wl{margin-top:18px;font-size:15px;color:#ecdde6;display:grid;gap:2px}
+.hc{margin-left:auto;color:#fff;text-decoration:none;font-weight:600}
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;background:var(--c1);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.fab a{flex:1;text-align:center;padding:9px 4px;border-radius:99px;background:var(--c2);color:#2a1624;text-decoration:none;font-weight:600;font-size:15px}
+.fab a+a{background:#fff}
+body.edm .fab,.own .fab{display:none}
+.ord+.ord{margin-left:6px;background:none;color:var(--ink);border:1px solid var(--c2)}
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}}
+footer{margin-top:40px;background:var(--c1);color:#f3e6ee;padding:36px 18px 90px}
+footer>div{max-width:1240px;margin:auto;display:grid;gap:6px}
+footer b{font:400 28px 'Tiro Bangla',serif;color:var(--c2)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:90;background:#2a1624;color:#fff;padding:8px 18px;border-radius:99px}
+#sp{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#6b1b50,#240619);display:grid;place-items:center;text-align:center;cursor:pointer;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+#sp.out{transform:translateY(-100%);opacity:.3}
+.sn{margin:0;padding:0 .1em;font:400 clamp(60px,17vw,160px)/1.35 'Tiro Bangla',serif;background:linear-gradient(100deg,#b8903a 20%,#fff2c2 45%,#b8903a 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(-30% 100% -30% 0);animation:wipe 1.6s .4s forwards cubic-bezier(.6,0,.2,1),shine 3s .4s infinite linear}
+.sg{opacity:0;margin-top:6px;color:#ecdde6;font-size:clamp(15px,3.6vw,20px);animation:fi 1s 1.9s forwards}
+.sp{position:absolute;color:#f1d58a;font-size:26px;animation:tw 2.4s infinite}
+@keyframes wipe{to{clip-path:inset(-30% -5% -30% -5%)}}@keyframes shine{to{background-position:-200% 0}}@keyframes fi{to{opacity:1}}@keyframes tw{50%{transform:scale(1.6) rotate(25deg);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.sn{animation:none;clip-path:none}.sg{animation:none;opacity:1}.sp{animation:none}html{scroll-behavior:auto}.sl{transition:none}}
+
+body.own .fab{display:block}
+.emp{text-align:center;color:var(--mut);padding:60px 18px}
+.card{box-shadow:0 8px 24px rgba(75,18,57,.07);transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(75,18,57,.13)}
+.card .pic{background:linear-gradient(145deg,#f7e8ef,#fff7e4)}
+.cb{min-height:112px}
+.ord{font-weight:600;transition:background .2s ease,transform .2s ease}
+.ord:active{transform:scale(.97)}
+.wel{background:radial-gradient(circle at 90% 10%,rgba(201,162,74,.24),transparent 35%),linear-gradient(135deg,var(--c1),#8a2a63)}
+footer{background:linear-gradient(145deg,#351027,var(--c1))}
+@media(min-width:760px){.card{flex-basis:230px}.cat{padding-top:52px}.wel{padding-top:68px;padding-bottom:60px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ==== ১) সংযোগ ও দোকানের তথ্য ==== */
+// শুধু anon (publishable) কী বসাবেন। secret / service_role কী কখনোই নয়।
+const SUPABASE_URL='https://knppbaadrycpmxwqcdwj.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_nWRAc9yVoJDgpNiDXJGjow_djK7os1g';
+const SHOP={name:'সোনার পরী',tag:'শাড়ি, থ্রি-পিস, জুতা, ব্যাগ ও কসমেটিক্স — সব এক দোকানে',phone:'০১৩০১৪৬৫৩৫৯',addr:'রবিউল মার্কেট (২য় তলা), পাবনা সদর, পাবনা',hours:'প্রতিদিন সকাল ১০টা – রাত ৯টা',
+ welcome:'সোনার পরীতে সবাইকে স্বাগতম',wsub:'আপনার পছন্দের শাড়ি, থ্রি-পিস, জুতা, ব্যাগ ও কসমেটিক্স এক ছাদের নিচে। নিচে স্ক্রল করে সব দেখুন।'};
+const CATS=[{n:'শাড়ি',s:'সিল্ক, কটন আর জামদানি',e:'🥻'},{n:'থ্রি-পিস',s:'প্রতিদিন ও উৎসবের জন্য',e:'👘'},{n:'ওয়ান পিস',s:'হালকা আর আরামদায়ক',e:'👗'},{n:'ওয়েস্টার্ন টপস',s:'রোজকার ফ্যাশন',e:'👚'},{n:'মেয়েদের জুতা',s:'হিল, ফ্ল্যাট আর স্যান্ডেল',e:'👠'},{n:'বাচ্চাদের জুতা',s:'নরম আর টেকসই',e:'👟'},{n:'ব্যাগ',s:'হ্যান্ডব্যাগ ও ব্যাকপ্যাক',e:'👜'},{n:'কসমেটিক্স',s:'মেকআপ, স্কিনকেয়ার ও সাজের জিনিস',e:'💄'}];
+// Supabase বসানোর আগে ডিজাইন দেখানোর জন্য নমুনা ডাটা (কানেক্ট হলে এটা আর দেখাবে না)
+const DEMO={products:[{cat:'শাড়ি',name:'কটন শাড়ি',price:1800,disc:10},{cat:'শাড়ি',name:'সিল্ক শাড়ি',price:3500,disc:0},{cat:'থ্রি-পিস',name:'সুতি প্রিন্ট থ্রি-পিস',price:1200,disc:0},{cat:'মেয়েদের জুতা',name:'হিল স্যান্ডেল',price:1300,disc:15},{cat:'ব্যাগ',name:'হ্যান্ডব্যাগ',price:1200,disc:0},{cat:'কসমেটিক্স',name:'লিপস্টিক',price:350,disc:0}],banners:[{text:'🎉 সোনার পরীতে নতুন কালেকশন এসেছে'},{text:'🔥 শাড়িতে ১০% ছাড়, শুধু এই সপ্তাহে'}]};
+/* ==== ২) ছোট সহায়ক ==== */
+const $=(s,r=document)=>r.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v)}k.flat().forEach(c=>e.append(c&&c.nodeType?c:(c==null||c===false?'':c)));return e}
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),tk=n=>'৳ '+bn(Math.round(+n||0).toLocaleString('en-US'));
+const fin=p=>Math.round((+p.price||0)*(100-(+p.disc||0))/100);
+const dg=()=>SHOP.phone.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,''),num=()=>{const n=dg();return /^01/.test(n)?'88'+n:n};
+const wa=m=>'https://wa.me/'+num()+'?text='+encodeURIComponent(m);
+let P=[],B=[],T=[];
+function mode(){const k=SUPABASE_ANON_KEY;
+ try{if(/^sb_secret_/.test(k)||(k.split('.').length===3&&JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'))return 'secret'}catch(e){}
+ if(!window.supabase||/YOUR/.test(SUPABASE_URL+k)||!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL))return 'demo';return 'live'}
+/* ==== ৩) Supabase থেকে পণ্য ও অফার আনা (শুধু পড়া; RLS নিয়মে শুধু চালু পণ্য আসে) ==== */
+async function load(){const m=mode();
+ if(m==='demo'){P=DEMO.products;B=DEMO.banners;return}
+ if(m==='secret')throw new Error('⛔ গোপন কী ধরা পড়েছে। ফাইল থেকে মুছে শুধু anon কী বসান।');
+ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const[a,b]=await Promise.all([sb.from('products').select('*').eq('active',true).order('created_at',{ascending:false}),sb.from('banners').select('*').eq('active',true).order('created_at',{ascending:false})]);
+ if(a.error)throw a.error;if(b.error)throw b.error;P=a.data||[];B=b.data||[]}
+/* ==== ৪) পাতা আঁকা ==== */
+function btns(){const b=[];if(dg())b.push(h('a',{class:'btn',href:'tel:'+dg()},'📞 কল করুন'),h('a',{class:'btn o',href:'tel:'+dg()},'☎️ মিসকল দিন, আমরা ফোন করব'),h('a',{class:'btn o',href:wa('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই'),target:'_blank',rel:'noopener'},'💬 হোয়াটসঅ্যাপে অর্ডার'));
+ if(SHOP.addr)b.push(h('a',{class:'btn o',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SHOP.addr),target:'_blank',rel:'noopener'},'📍 দোকান খুঁজুন'));return h('div',{class:'btns'},b)}
+function notice(){const t=B.map(x=>x.text).filter(Boolean);if(!t.length)return h('div');return h('div',{class:'nt'},h('b',{},'📢 নোটিশ'),h('div',{class:'mq'},h('div',{class:'mt'},t.map(x=>h('span',{},x)))))}
+function welcome(){return h('section',{class:'wel'},h('div',{class:'wi'},h('h2',{},SHOP.welcome),h('p',{class:'ws'},SHOP.wsub),btns(),h('div',{class:'wl'},h('span',{},'📍 '+SHOP.addr),h('span',{},'📞 '+SHOP.phone),h('span',{},'🕘 '+SHOP.hours))))}
+function card(p,c){const d=h('article',{class:'card'},+p.disc>0?h('span',{class:'bd'},bn(p.disc)+'% ছাড়'):null,
+  h('div',{class:'pic'},p.img?h('img',{src:p.img,alt:p.name||'',loading:'lazy'}):h('span',{class:'ph'},c.e)),
+  h('div',{class:'cb'},h('h3',{},p.name),h('p',{class:'pr'},+p.disc>0?[h('s',{style:'color:var(--mut);font-weight:400'},tk(p.price)),' ',tk(fin(p))]:tk(p.price))));
+ if(num())$('.cb',d).append(h('a',{class:'ord',href:wa('আমি “'+p.name+'” নিতে চাই'),target:'_blank',rel:'noopener'},'অর্ডার করুন'),h('a',{class:'ord',href:'tel:'+dg()},'📞 কল'));return d}
+function cat(c,i){const s=h('section',{class:'cat',id:'c'+i}),tr=h('div',{class:'track'},c.items.map(p=>card(p,c)));
+ const sc=d=>tr.scrollBy({left:d*tr.clientWidth*.8,behavior:'smooth'});
+ s.append(h('div',{class:'ch'},h('div',{},h('h2',{},c.n),h('p',{class:'sub'},c.s)),h('div',{class:'ctl'},h('button',{'aria-label':'আগের',onclick:()=>sc(-1)},'‹'),h('button',{'aria-label':'পরের',onclick:()=>sc(1)},'›'))),tr);
+ if(!RM){let hv=0;tr.onmouseenter=()=>hv=1;tr.onmouseleave=()=>hv=0;tr.ontouchstart=()=>hv=1;T.push(setInterval(()=>{if(hv||document.hidden)return;if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else sc(1)},3600+i*250))}return s}
+function reveal(){if(RM||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.cat').forEach(s=>{s.classList.add('rv');io.observe(s)})}
+function render(){T.forEach(clearInterval);T=[];const a=$('#app');a.textContent='';
+ const known=CATS.map(c=>({...c,items:P.filter(p=>p.cat===c.n)})),extra=[...new Set(P.map(p=>p.cat))].filter(n=>n&&!CATS.some(c=>c.n===n)).map(n=>({n,s:'',e:'🛍️',items:P.filter(p=>p.cat===n)}));
+ const cs=[...known,...extra].filter(c=>c.items.length);
+ a.append(notice(),h('header',{class:'top'},h('div',{class:'brand'},h('b',{},SHOP.name),h('span',{class:'tg'},SHOP.tag),h('a',{class:'hc',href:'tel:'+dg()},'📞 '+SHOP.phone)),h('nav',{},cs.map((c,i)=>h('a',{href:'#c'+i},c.n)))),welcome(),
+  ...(cs.length?cs.map(cat):[h('p',{class:'emp'},'আমাদের কালেকশন শীঘ্রই আসছে। আপনি কল বা হোয়াটসঅ্যাপে যোগাযোগ করতে পারেন।')]),
+  h('footer',{id:'contact'},h('div',{},h('b',{},SHOP.name),h('p',{},'আপনার আসার অপেক্ষায় আছি। অর্ডার বা প্রশ্নে যেকোনো সময় যোগাযোগ করুন।'),btns(),h('p',{},'📞 '+SHOP.phone),h('p',{},'📍 '+SHOP.addr),h('p',{},'🕘 '+SHOP.hours))),
+  h('div',{class:'fab'},h('a',{href:'tel:'+dg()},'📞 কল'),h('a',{href:'tel:'+dg()},'☎️ মিসকল'),h('a',{href:wa('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই'),target:'_blank',rel:'noopener'},'💬 অর্ডার')));
+ reveal()}
+function toast(m){const t=h('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.remove(),4000)}
+/* ঢোকার অ্যানিমেশন */
+(function(){const sp=h('div',{id:'sp'},h('div',{},h('h1',{class:'sn'},SHOP.name),h('p',{class:'sg'},SHOP.tag)),...[['left:14%;top:22%',0],['right:16%;top:30%',.6],['left:22%;bottom:24%',1.2],['right:24%;bottom:20%',.3]].map(([p,dl])=>h('span',{class:'sp',style:p+';animation-delay:'+dl+'s'},'✦')));
+ document.body.append(sp);const out=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),1000)};sp.addEventListener('click',out);setTimeout(out,RM?1200:3600)})();
+render();
+load().then(render).catch(e=>{toast('পণ্য আনা যায়নি: '+(e.message||'নেট দেখুন'));render()});
+</script>
+</body>
+</html>

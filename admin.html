@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b1239">
+<title>সোনার পরী — অ্যাডমিন প্যানেল</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4b1239;--g:#c9a24a;--bg:#f7f1f4;--r:#c0233b;--ok:#1f8a4c;--ink:#2a1624;--mut:#7a6070}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',sans-serif}
+h1,h3,p{margin:0}
+.sh{min-height:100vh;padding-bottom:84px}
+aside{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--p);padding-bottom:env(safe-area-inset-bottom,0px)}
+aside h1,aside small,aside .lo{display:none}
+aside a{flex:1;text-align:center;color:#e9d9e3;padding:8px 2px 6px;font-size:12px;cursor:pointer}
+aside a span{display:block;font-size:21px}
+aside a.on{color:var(--g);font-weight:600}
+main{padding:0 14px 20px;max-width:920px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;font-size:21px}
+.bx,.pc,.oc,.st{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(75,18,57,.08)}
+.bx h3{margin-bottom:8px;color:var(--p)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.st{margin:0;text-align:center}.st b{display:block;font-size:26px;color:var(--p)}.st span{font-size:13px;color:var(--mut)}
+.st.r b{color:var(--r)}.st.w{grid-column:span 2}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:6px 0}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #dccbd5;border-radius:10px;font:inherit;background:#fff;margin:5px 0}
+.row>input,.row>select{flex:1;width:auto;min-width:120px}
+textarea{min-height:76px}
+button,.l{border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:#efe3ea;color:var(--ink);text-decoration:none;display:inline-block}
+.p{background:var(--p);color:#fff}.g{background:#efe3ea}.d{color:var(--r)}.full{width:100%;margin-top:8px}
+.pc{display:flex;gap:12px}.pc.off{opacity:.55}
+.th{flex:0 0 84px;height:104px;border-radius:10px;background:#f4dbe6;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.pi{flex:1;min-width:0}.pi small{display:block;color:var(--mut)}
+.pi s{color:var(--mut)}.r{color:var(--r)}.pi em{font-style:normal;background:var(--r);color:#fff;border-radius:99px;padding:0 8px;font-size:13px}
+.pi label{display:flex;align-items:center;gap:6px;font-size:14px}.pi label input{width:110px;margin:2px 0}.sw input{width:auto}
+.tg{border-radius:99px;padding:1px 12px;font-size:13px;color:#fff;background:var(--p)}
+.s0{background:#e08a00}.s1{background:#2a7bd0}.s2{background:#7a4bd0}.s3{background:var(--ok)}.s4{background:var(--r)}
+.oc p{margin:2px 0}.m{color:var(--mut);font-size:14px}.em{text-align:center;color:var(--mut);padding:18px}
+.file{display:block;background:#fff3d6;border:1.5px dashed var(--g);border-radius:10px;padding:10px;text-align:center;margin:6px 0;cursor:pointer}
+.file input{display:none}.pv{max-width:100%;max-height:200px;border-radius:10px;display:block;margin:6px auto}
+.md{position:fixed;inset:0;z-index:50;background:rgba(30,8,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.mb{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.lg{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,#4b1239,#8a2a63)}
+.lg .bx{width:100%;max-width:400px;text-align:center}.lg h1{font-size:34px;color:var(--p)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:90;background:#2a1624;color:#fff;padding:9px 18px;border-radius:99px}
+.nt{background:var(--r);color:#fff;display:flex;overflow:hidden;font-weight:600;border-radius:10px}
+.nt b{background:#7d0f22;padding:7px 12px;white-space:nowrap}.mq{overflow:hidden;flex:1;display:flex;align-items:center}
+.mt{display:inline-flex;gap:50px;white-space:nowrap;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none;padding:6px 12px;white-space:normal;flex-wrap:wrap}}
+@media(min-width:900px){
+.sh{padding:0 0 0 230px}
+aside{top:0;bottom:0;right:auto;width:230px;flex-direction:column;padding:22px 12px;gap:4px}
+aside h1{display:block;color:var(--g);font-size:28px}aside small{display:block;color:#cdb;margin-bottom:16px}
+aside .lo{display:flex}aside a{display:flex;gap:10px;align-items:center;text-align:left;font-size:16px;padding:10px 14px;border-radius:10px}
+aside a span{display:inline;font-size:20px}aside a.on{background:rgba(255,255,255,.12)}
+header .g{display:none}.gr{grid-template-columns:repeat(3,1fr)}.st.w{grid-column:span 1}.toast{bottom:30px}
+.md{align-items:center}.mb{border-radius:18px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ==== ১) Supabase সংযোগ ====
+   এখানে শুধু Project URL আর anon (publishable) key বসাবেন। এগুলো প্রকাশ্য কী, ফাইলে থাকলে সমস্যা নেই।
+   ⚠ service_role / secret key কখনোই এখানে বসাবেন না। নিরাপত্তা আসলে ডাটাবেসের RLS নিয়ম দিয়ে হয়। */
+const SUPABASE_URL='https://knppbaadrycpmxwqcdwj.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_nWRAc9yVoJDgpNiDXJGjow_djK7os1g';
+let sb=null,ADMIN=false,imgBlob=null,RESET_MODE=false;
+function cfgErr(){const k=SUPABASE_ANON_KEY;
+ if(!window.supabase)return 'ইন্টারনেট নেই বা Supabase লাইব্রেরি লোড হয়নি। নেট চালু করে পাতা রিফ্রেশ করুন।';
+ if(/YOUR/.test(SUPABASE_URL+k))return 'ফাইলের শুরুতে SUPABASE_URL ও SUPABASE_ANON_KEY বসাতে হবে (সেটআপের ধাপ ৫ দেখুন)।';
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL))return 'SUPABASE_URL ঠিক নেই। এমন হবে: https://xxxx.supabase.co';
+ try{if(/^sb_secret_/.test(k)||(k.split('.').length===3&&JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'))return '⛔ এটা গোপন (secret / service_role) কী! এটা ফাইল থেকে মুছে ফেলুন এবং Supabase-এ কী বদলে নিন। শুধু anon / publishable কী ব্যবহার করুন।'}catch(e){}
+ return ''}
+const DB={
+ async list(t){const{data,error}=await sb.from(t).select('*').order('created_at',{ascending:false});if(error)throw error;return data},
+ async upsert(t,r){const{data,error}=await sb.from(t).upsert(r).select().single();if(error)throw error;return data},
+ async remove(t,id){const{error}=await sb.from(t).delete().eq('id',id);if(error)throw error}
+};
+async function checkAdmin(){const{data,error}=await sb.rpc('is_admin');return !error&&data===true}
+async function upImg(b){const n=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
+ const{error}=await sb.storage.from('product-images').upload(n,b,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+ return sb.storage.from('product-images').getPublicUrl(n).data.publicUrl}
+const CATS=['শাড়ি','থ্রি-পিস','ওয়ান পিস','ওয়েস্টার্ন টপস','মেয়েদের জুতা','বাচ্চাদের জুতা','ব্যাগ','কসমেটিক্স'];
+const ST=['নতুন','কনফার্ম','পাঠানো হয়েছে','ডেলিভারি হয়েছে','বাতিল'];
+const NAV=[['dash','📊','ড্যাশবোর্ড'],['prods','👗','পণ্য'],['disc','🏷️','ছাড়'],['bann','📢','অফার'],['ord','🧾','অর্ডার']];
+const $=s=>document.querySelector(s),app=$('#app');
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),tk=n=>'৳ '+bn(Math.round(+n||0).toLocaleString('en-US'));
+const fin=p=>Math.round(p.price*(100-(+p.disc||0))/100);
+const wnum=p=>{let n=String(p||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');return /^01/.test(n)?'88'+n:n};
+let P=[],B=[],O=[],V='dash',F={q:'',c:''},OF='',img='';
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function modal(h){const m=document.createElement('div');m.className='md';m.innerHTML='<div class="mb">'+h+'<button class="g full" data-a="cls">বাতিল</button></div>';document.body.append(m)}
+function pic(f){return new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(r,'image/jpeg',.8)};i.src=u})}
+
+/* ==== ২) লগইন (Supabase Auth) ==== */
+function loginView(m){
+ const fields=RESET_MODE
+  ? `<p class="m" style="margin:12px 0">ইমেইলের রিসেট লিংক থেকে ফিরে এসে নতুন পাসওয়ার্ড দিন।</p><input id="npw" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" autocomplete="new-password"><input id="npw2" type="password" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" autocomplete="new-password"><button class="p full" data-a="savePassword">নতুন পাসওয়ার্ড সংরক্ষণ</button>`
+  : `<input id="em" type="email" placeholder="অ্যাডমিন ইমেইল" autocomplete="username"><input id="pw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><button class="p full" data-a="login">লগইন</button><button class="g full" data-a="forgot">পাসওয়ার্ড ভুলে গেছেন?</button><p class="m" style="margin-top:10px">শুধু অনুমোদিত অ্যাডমিন ঢুকতে পারবেন।</p>`;
+ app.innerHTML=`<div class="lg"><div class="bx"><h1>সোনার পরী</h1><p>অ্যাডমিন প্যানেল</p>${m?`<p class="m" style="margin:12px 0;color:#c0233b">${E(m)}</p>`:''}${fields}</div></div>`;
+}
+/* ==== ৩) পাতাগুলো ==== */
+const oCard=o=>`<div class="oc"><div class="row"><b>${E(o.name)}</b><span class="tg s${ST.indexOf(o.status)}">${o.status}</span></div><p>${E(o.items)}</p><p class="m">${E(o.addr||'')}${o.created_at?' · '+bn(new Date(o.created_at).toLocaleDateString('en-GB')):''}</p><div class="row"><b>${tk(o.total)}</b><select data-c="ost" data-id="${o.id}" style="width:auto">${ST.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select></div><div class="row"><a class="l" href="tel:${E(o.phone)}">📞 কল</a><a class="l" target="_blank" rel="noopener" href="https://wa.me/${wnum(o.phone)}">💬 হোয়াটসঅ্যাপ</a><button class="g d" data-a="delO" data-id="${o.id}">মুছুন</button></div></div>`;
+const pCard=p=>`<div class="pc ${p.active===false?'off':''}"><div class="th">${p.img?`<img src="${E(p.img)}" alt="">`:'👗'}</div><div class="pi"><b>${E(p.name)}</b><small>${E(p.cat)}</small><div>${+p.disc>0?`<s>${tk(p.price)}</s> <b class="r">${tk(fin(p))}</b> <em>${bn(p.disc)}% ছাড়</em>`:`<b>${tk(p.price)}</b>`}</div><label>দাম ৳ <input type="number" min="0" value="${p.price}" data-c="price" data-id="${p.id}"></label><div class="row"><label class="sw"><input type="checkbox" ${p.active===false?'':'checked'} data-c="pon" data-id="${p.id}">দোকানে দেখান</label><span><button class="g" data-a="editP" data-id="${p.id}">✎</button> <button class="g d" data-a="delP" data-id="${p.id}">🗑</button></span></div></div></div>`;
+function dashV(){const nw=O.filter(o=>o.status==='নতুন').length,sales=O.filter(o=>o.status==='ডেলিভারি হয়েছে').reduce((a,o)=>a+(+o.total||0),0);
+ const c=(n,l,k)=>`<div class="st ${k||''}"><b>${n}</b><span>${l}</span></div>`;
+ return `<div class="gr">${c(bn(P.length),'মোট পণ্য')}${c(bn(P.filter(p=>+p.disc>0).length),'ছাড়ের পণ্য')}${c(bn(B.filter(b=>b.active).length),'চালু অফার')}${c(bn(nw),'নতুন অর্ডার','r')}${c(bn(O.length),'মোট অর্ডার')}${c(tk(sales),'মোট বিক্রি (ডেলিভারি হয়েছে)','w')}</div><div class="row"><button class="p" data-a="newP">+ নতুন পণ্য</button><button class="p" data-a="newO">+ নতুন অর্ডার</button></div><div class="bx" style="margin-top:12px"><h3>সাম্প্রতিক অর্ডার</h3>${O.slice(0,4).map(oCard).join('')||'<p class="em">এখনো অর্ডার নেই</p>'}</div><div class="bx"><h3>ব্যাকআপ</h3><div class="row"><button class="g" data-a="bak">ব্যাকআপ ডাউনলোড</button></div></div>`}
+function prodsV(){const l=P.filter(p=>(!F.c||p.cat===F.c)&&(!F.q||p.name.includes(F.q)));
+ return `<div class="row"><input data-c="q" placeholder="🔍 পণ্য খুঁজুন" value="${E(F.q)}"><select data-c="fc"><option value="">সব বিভাগ</option>${CATS.map(c=>`<option ${c==F.c?'selected':''}>${c}</option>`).join('')}</select></div><button class="p full" data-a="newP">+ নতুন পণ্য যোগ করুন</button><div style="margin-top:12px">${l.map(pCard).join('')||'<p class="em">কোনো পণ্য নেই</p>'}</div>`}
+function discV(){return `<div class="bx"><h3>একসাথে ছাড় দিন</h3><div class="row"><select id="bc"><option value="">সব পণ্য</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input id="bp" type="number" min="0" max="90" placeholder="ছাড় %"></div><div class="row"><button class="p" data-a="bulk">প্রয়োগ করুন</button><button class="g d" data-a="clrD">সব ছাড় বাতিল</button></div></div>${P.map(p=>`<div class="pc"><div class="pi"><b>${E(p.name)}</b><small>${E(p.cat)} · ${tk(p.price)} → <b class="r">${tk(fin(p))}</b></small><label>ছাড় % <input type="number" min="0" max="90" value="${p.disc||0}" data-c="disc" data-id="${p.id}"></label></div></div>`).join('')||'<p class="em">আগে পণ্য যোগ করুন</p>'}`}
+function bannV(){return `<div class="bx"><h3>নতুন অফার / নোটিশ</h3><textarea id="bt" placeholder="যেমন: শাড়িতে ২০% ছাড়, শুধু এই সপ্তাহে"></textarea><label class="file">🖼️ ব্যানার ছবি (ঐচ্ছিক)<input type="file" accept="image/*" data-c="bimg"></label><div id="bpv"></div><button class="p full" data-a="addB">যোগ করুন</button></div><div class="bx"><h3>ওয়েবসাইটে যেমন দেখাবে</h3><div class="nt"><b>📢 নোটিশ</b><div class="mq"><div class="mt">${B.filter(b=>b.active).map(b=>`<span>${E(b.text)}</span>`).join('')||'<span>কোনো চালু অফার নেই</span>'}</div></div></div></div>${B.map(b=>`<div class="pc"><div class="th">${b.img?`<img src="${E(b.img)}" alt="">`:'📢'}</div><div class="pi"><b>${E(b.text)}</b><div class="row"><label class="sw"><input type="checkbox" data-c="bon" data-id="${b.id}" ${b.active?'checked':''}>চালু</label><button class="g d" data-a="delB" data-id="${b.id}">🗑</button></div></div></div>`).join('')}`}
+function ordV(){const l=O.filter(o=>!OF||o.status===OF);
+ return `<div class="row"><select data-c="of"><option value="">সব অর্ডার</option>${ST.map(s=>`<option ${s==OF?'selected':''}>${s}</option>`).join('')}</select><button class="p" data-a="newO">+ ফোনের অর্ডার</button></div><div style="margin-top:8px">${l.map(oCard).join('')||'<p class="em">কোনো অর্ডার নেই</p>'}</div>`}
+const VIEWS={dash:dashV,prods:prodsV,disc:discV,bann:bannV,ord:ordV};
+function render(){if(!ADMIN)return loginView();
+ app.innerHTML=`<div class="sh"><aside><h1>সোনার পরী</h1><small>অ্যাডমিন প্যানেল</small>${NAV.map(n=>`<a data-a="go" data-v="${n[0]}" class="${V==n[0]?'on':''}"><span>${n[1]}</span>${n[2]}</a>`).join('')}<a data-a="out" class="lo"><span>🚪</span>বের হন</a></aside><main><header><b>${NAV.find(n=>n[0]==V)[2]}</b><button class="g" data-a="out">বের হন</button></header>${VIEWS[V]()}</main></div>`}
+async function load(){try{[P,B,O]=await Promise.all([DB.list('products'),DB.list('banners'),DB.list('orders')])}catch(e){toast('ডাটা আনা যায়নি: '+(e.message||'নেট দেখুন'))}}
+async function sv(t,r,msg){try{await DB.upsert(t,r)}catch(e){toast('সংরক্ষণ হয়নি: '+(e.message||'আবার চেষ্টা করুন'));return}const m=$('.md');if(m)m.remove();await load();render();toast(msg||'✔ সংরক্ষিত')}
+const up=(t,id,patch)=>sv(t,{...({products:P,banners:B,orders:O}[t].find(x=>x.id===id)),...patch},'✔ আপডেট হয়েছে');
+async function rm(t,id,q){if(!confirm(q))return;try{await DB.remove(t,id)}catch(e){toast('মোছা যায়নি: '+(e.message||''));return}await load();render();toast('মুছে গেছে')}
+/* ফর্ম */
+function pForm(p){p=p||{};img=p.img||'';imgBlob=null;modal(`<h3>${p.id?'পণ্য সম্পাদনা':'নতুন পণ্য'}</h3><input id="fn" placeholder="পণ্যের নাম" value="${E(p.name)}"><select id="fk">${CATS.map(c=>`<option ${c==p.cat?'selected':''}>${c}</option>`).join('')}</select><input id="fp" type="number" min="0" placeholder="দাম (৳)" value="${p.price==null?'':p.price}"><input id="fd" type="number" min="0" max="90" placeholder="ছাড় % (না থাকলে ফাঁকা)" value="${p.disc||''}"><label class="file">📷 ছবি বাছুন বা তুলুন<input type="file" accept="image/*" data-c="pimg"></label><div id="ppv">${img?`<img class="pv" src="${img}" alt="">`:''}</div><button class="p full" data-a="saveP" data-id="${p.id||''}">সংরক্ষণ করুন</button>`)}
+function oForm(){modal(`<h3>ফোনে পাওয়া অর্ডার</h3><input id="on" placeholder="কাস্টমারের নাম"><input id="op" type="tel" placeholder="মোবাইল নম্বর"><input id="oa" placeholder="ঠিকানা"><textarea id="oi" placeholder="কী কী কিনেছে (যেমন: কটন শাড়ি ×১, ব্যাগ ×১)"></textarea><input id="ot" type="number" min="0" placeholder="মোট টাকা"><button class="p full" data-a="saveO">অর্ডার যোগ করুন</button>`)}
+/* ==== ৪) বাটন ও ইভেন্ট ==== */
+const A={
+ go:d=>{V=d.v;img='';imgBlob=null;render();scrollTo(0,0)},
+ async out(){await sb.auth.signOut();ADMIN=false;P=[];B=[];O=[];render()},
+ cls:()=>$('.md').remove(),
+ async login(){const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error){toast('ইমেইল বা পাসওয়ার্ড ভুল');return}
+  if(!await checkAdmin()){await sb.auth.signOut();toast('এই অ্যাকাউন্ট অ্যাডমিন হিসেবে অনুমোদিত নয়');return}
+  ADMIN=true;await load();render()},
+ async forgot(){
+   const email=$('#em')?.value.trim();
+   if(!email){toast('আগে আপনার অ্যাডমিন ইমেইল লিখুন');$('#em')?.focus();return}
+   const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});
+   if(error){toast('রিসেট ইমেইল পাঠানো যায়নি: '+(error.message||'আবার চেষ্টা করুন'));return}
+   toast('পাসওয়ার্ড রিসেটের লিংক ইমেইলে পাঠানো হয়েছে');
+  },
+  async savePassword(){
+   const p=$('#npw')?.value||'',p2=$('#npw2')?.value||'';
+   if(p.length<8){toast('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে');return}
+   if(p!==p2){toast('দুটি পাসওয়ার্ড এক নয়');return}
+   const{error}=await sb.auth.updateUser({password:p});
+   if(error){toast('পাসওয়ার্ড বদলানো যায়নি: '+(error.message||''));return}
+   RESET_MODE=false;
+   if(await checkAdmin()){ADMIN=true;await load();render();toast('নতুন পাসওয়ার্ড সেট হয়েছে')}
+   else{await sb.auth.signOut();render();toast('পাসওয়ার্ড বদলেছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন')}
+  },
+  newP:()=>pForm(),editP:d=>pForm(P.find(x=>x.id===d.id)),
+ async saveP(d){const n=$('#fn').value.trim(),v=$('#fp').value;if(!n||v===''){toast('নাম ও দাম দিন');return}
+  const old=P.find(x=>x.id===d.id)||{};let u=img;try{if(imgBlob)u=await upImg(imgBlob)}catch(e){toast('ছবি আপলোড হয়নি: '+(e.message||''));return}
+  sv('products',{...old,id:d.id||undefined,name:n,cat:$('#fk').value,price:+v,disc:Math.min(90,+$('#fd').value||0),img:u||null,active:old.active!==false})},
+ delP:d=>rm('products',d.id,'এই পণ্য মুছবেন?'),
+ bulk(){const p=Math.min(90,Math.max(0,+$('#bp').value||0)),c=$('#bc').value;if(!$('#bp').value){toast('ছাড়ের % লিখুন');return}Promise.all(P.filter(x=>!c||x.cat===c).map(x=>DB.upsert('products',{...x,disc:p}))).then(async()=>{await load();render();toast('✔ ছাড় প্রয়োগ হয়েছে')})},
+ clrD(){if(confirm('সব পণ্যের ছাড় বাতিল করবেন?'))Promise.all(P.map(x=>DB.upsert('products',{...x,disc:0}))).then(async()=>{await load();render();toast('সব ছাড় বাতিল')})},
+ async addB(){const t=$('#bt').value.trim();if(!t){toast('অফারের লেখা লিখুন');return}let u='';try{if(imgBlob)u=await upImg(imgBlob)}catch(e){toast('ছবি আপলোড হয়নি: '+(e.message||''));return}
+  await sv('banners',{text:t,img:u||null,active:true});img='';imgBlob=null},
+ delB:d=>rm('banners',d.id,'এই অফার মুছবেন?'),
+ newO:()=>oForm(),
+ saveO(){const n=$('#on').value.trim(),p=$('#op').value.trim();if(!n||!p){toast('নাম ও মোবাইল নম্বর দিন');return}sv('orders',{name:n,phone:p,addr:$('#oa').value,items:$('#oi').value,total:+$('#ot').value||0,status:'নতুন'})},
+ delO:d=>rm('orders',d.id,'এই অর্ডার মুছবেন?'),
+ bak(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({products:P,banners:B,orders:O})],{type:'application/json'}));a.download='sonar-pori-backup.json';a.click()},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset)});
+document.addEventListener('change',async e=>{const t=e.target,c=t.dataset.c,id=t.dataset.id;if(!c)return;
+ if(c==='q'){F.q=t.value;render()}else if(c==='fc'){F.c=t.value;render()}else if(c==='of'){OF=t.value;render()}
+ else if(c==='price')up('products',id,{price:Math.max(0,+t.value||0)});
+ else if(c==='disc')up('products',id,{disc:Math.min(90,Math.max(0,+t.value||0))});
+ else if(c==='pon')up('products',id,{active:t.checked});
+ else if(c==='bon')up('banners',id,{active:t.checked});
+ else if(c==='ost')up('orders',id,{status:t.value});
+ else if(c==='pimg'||c==='bimg'){const f=t.files[0];if(f){imgBlob=await pic(f);$(c==='pimg'?'#ppv':'#bpv').innerHTML=`<img class="pv" src="${URL.createObjectURL(imgBlob)}" alt="">`}}});
+/* ==== ৪) চালু ==== */
+async function init(){const m=cfgErr();if(m){loginView(m);return}
+ sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RESET_MODE=true;render()}if(ev==='SIGNED_OUT'&&ADMIN){ADMIN=false;render()}});
+ const{data:{session}}=await sb.auth.getSession();
+ if(session&&await checkAdmin()){ADMIN=true;await load()}
+ render()}
+init();
+</script>
+</body>
+</html>
